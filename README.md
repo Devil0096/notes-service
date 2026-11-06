@@ -54,3 +54,28 @@ Backend-сервис для создания, редактирования и х
 - **docker ps:** Контейнер `my-notes-container` работает (статус Up), порт 8080 проброшен.
 - **docker logs:** Приложение успешно запущено, ошибок нет.
 - **Запрос к API:** Эндпоинт `/notes` возвращает JSON-список заметок.
+
+## Запуск через Docker Compose (API + PostgreSQL)
+
+В проекте настроена связка API и базы данных PostgreSQL с использованием Docker Compose.
+
+1. Запуск всех сервисов (сборка и запуск в фоне):
+   `docker compose up -d --build`
+
+2. Проверка статуса контейнеров:
+   `docker compose ps`
+
+3. Создание заметки (POST):
+   `curl.exe -X POST http://localhost:8080/notes -H "Content-Type: application/json" -d "{\"title\":\"Купить хлеб\",\"content\":\"Сходить в магазин\"}"`
+
+4. Получить все заметки (GET):
+   Открыть в браузере: `http://localhost:8080/notes`
+
+5. Обновить заметку (PUT):
+   `curl.exe -X PUT http://localhost:8080/notes/1 -H "Content-Type: application/json" -d "{\"title\":\"Обновлено\",\"content\":\"Новый текст\"}"`
+
+6. Удалить заметку (DELETE):
+   `curl.exe -X DELETE http://localhost:8080/notes/1`
+
+7. Остановка сервисов (данные сохраняются в volume `db_data`):
+   `docker compose down`
